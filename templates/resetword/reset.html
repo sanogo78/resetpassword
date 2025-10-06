@@ -1,0 +1,23 @@
+{% extends "base.html" %} {% block content %}
+<center>
+  <h2>Réinstialisez le mot de pass</h2>
+
+  <form method="post" action="/login">
+    {% csrf_token %}
+
+    <label for="text">Mail</label>
+    <input
+      type="mail"
+      name="mail"
+      id="mail"
+      placeholder="entrer votre mail"
+      required
+    />
+    <br />
+    <br />
+
+    <button value="submit">Envoyez</button>
+  </form>
+</center>
+
+{% endblock %}
