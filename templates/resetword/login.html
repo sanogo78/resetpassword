@@ -1,37 +1,44 @@
 {% extends "base.html" %}
 
+{% block title %}Inscription | Password Reset{% endblock %}
 
-{% block content %} 
-<center>
-    <h2>S'inscrire</h2>
+{% block content %}
+<section class="card">
+  <h2>S'inscrire</h2>
+  <p class="helper">Ce formulaire cree un compte inactif puis envoie un lien d'activation par Gmail.</p>
 
-<form  method="post" action="/login">
+  {% if form.non_field_errors %}
+    <ul class="errors">
+      {% for error in form.non_field_errors %}
+        <li>{{ error }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
 
+  <form method="post" action="{% url 'signup' %}">
     {% csrf_token %}
 
-    <label for="text">NOM</label>
-    <input type="text" name="nom" id="nom" placeholder="entrer votre nom" required> <br> <br>
+    {% for field in form %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}
+          <ul class="errors">
+            {% for error in field.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        {% if field.help_text %}
+          <small class="muted">{{ field.help_text|safe }}</small>
+        {% endif %}
+      </div>
+    {% endfor %}
 
-    <label for="text">PRENOM</label>
-    <input type="text" name="prenom" id="prenom" placeholder="entrer votre prenom" required> <br> <br>
-
-    <label for="text">SURNOM</label>
-    <input type="text" name="surnom" id="surnom" placeholder="entrer votre surnom" required> <br> <br>
-
-    <label for="text">MAIL</label>
-    <input type="mail" name="mail" id="mail" placeholder="entrer votre mail" required> <br> <br>
-
-    <label for="text">MOT DE PASS</label>
-    <input type="password" name="password" id="password" placeholder="entrer votre password" required> <br> <br>
-
-    <label for="password1">CONFIRM MOT DE PASS</label>
-    <input type="password1" name="password1" id="password1" placeholder="Confirmez le mot de pass" required> <br> <br>
-
-    <button value="sublit">S'inscrire</button>
-
-    <p>Vous avez oubliez votre mot de pass ? : <button value="submit"><a href="/reset">Réinstialisez</a></button> </p>
-   <p>Vous avez déjà un compte ? :  <button value="submit"><a href="/logout">Connectez vous</a></button></p>
-
-</form>
-</center>
+    <div class="inline-actions">
+      <button type="submit">S'inscrire</button>
+      <a class="button secondary" href="{% url 'login' %}">J'ai deja un compte</a>
+    </div>
+  </form>
+</section>
 {% endblock %}

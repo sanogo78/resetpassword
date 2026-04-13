@@ -1,12 +1,28 @@
 {% extends "base.html" %}
 
+{% block title %}Accueil | Password Reset{% endblock %}
+
 {% block content %}
-
-<center>
-    <button value="submit"><a href="/login">Login</a></button>
-    <button value="submit"><a href="/logout">Logout</a></button>
-    <button value="submit"><a href="/reset">Reset password</a></button>
-    <button value="submit"><a href="/logout">Se Deconnectez</a></button>
-</center>
-
+<section class="card">
+  {% if request.user.is_authenticated %}
+    <h2>Bienvenue {{ request.user.get_full_name|default:request.user.username }}</h2>
+    <p class="helper">
+      Votre session est active. Vous pouvez gerer votre compte ou vous deconnecter en toute securite.
+    </p>
+    <div class="actions">
+      <a class="button" href="{% url 'account' %}">Voir mon compte</a>
+      <a class="button secondary" href="{% url 'password_reset' %}">Tester la reinitialisation</a>
+    </div>
+  {% else %}
+    <h2>Parcours utilisateur complet</h2>
+    <p class="helper">
+      Tous les formulaires ont ete relies a Django Auth: creation de compte avec activation email, connexion, deconnexion et mot de passe oublie.
+    </p>
+    <div class="actions">
+      <a class="button" href="{% url 'signup' %}">Creer un compte</a>
+      <a class="button secondary" href="{% url 'login' %}">Se connecter</a>
+      <a class="button secondary" href="{% url 'password_reset' %}">Mot de passe oublie</a>
+    </div>
+  {% endif %}
+</section>
 {% endblock %}

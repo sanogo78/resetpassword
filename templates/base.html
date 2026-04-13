@@ -1,15 +1,193 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>accueil-reset</title>
     <title>{% block title %}PASSWORD RESET{% endblock %}</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4efe6;
+        --card: #fffdf8;
+        --text: #1f2933;
+        --muted: #52606d;
+        --accent: #1d6f5f;
+        --accent-dark: #134c41;
+        --danger: #a61b1b;
+        --border: #d9d4cb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        background:
+          radial-gradient(circle at top right, rgba(29, 111, 95, 0.12), transparent 30%),
+          linear-gradient(180deg, #f8f5ef 0%, var(--bg) 100%);
+        color: var(--text);
+      }
+
+      .page {
+        width: min(100%, 960px);
+        margin: 0 auto;
+        padding: 32px 20px 56px;
+      }
+
+      .hero {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+
+      .hero h1 {
+        margin-bottom: 8px;
+      }
+
+      .hero p,
+      .helper,
+      .muted {
+        color: var(--muted);
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 14px 30px rgba(31, 41, 51, 0.08);
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin-bottom: 24px;
+      }
+
+      a,
+      .link-button {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .actions,
+      .inline-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .button,
+      button {
+        appearance: none;
+        border: 0;
+        border-radius: 12px;
+        background: var(--accent);
+        color: white;
+        padding: 12px 18px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .button.secondary,
+      button.secondary {
+        background: #e4ece9;
+        color: var(--accent-dark);
+      }
+
+      .button.danger,
+      button.danger {
+        background: var(--danger);
+      }
+
+      form {
+        display: grid;
+        gap: 16px;
+      }
+
+      .field {
+        display: grid;
+        gap: 6px;
+      }
+
+      label {
+        font-weight: 700;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        font: inherit;
+      }
+
+      .messages,
+      .errors {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 18px;
+      }
+
+      .messages li,
+      .errors li {
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: #edf7f4;
+        border: 1px solid #c4e3d8;
+      }
+
+      .errors li {
+        background: #fff1f1;
+        border-color: #efc0c0;
+      }
+
+      @media (max-width: 640px) {
+        .page {
+          padding: 24px 16px 40px;
+        }
+
+        .card {
+          padding: 18px;
+        }
+      }
+    </style>
   </head>
   <body>
-    <center>
-      <h2><p>MON SYSTEME DE REINTIALISATION DE MOT DE PASS AVEC DJANGO</p></h2>
-    </center>
-    {% block content %} {% endblock %}
+    <main class="page">
+      <section class="hero">
+        <h1>Gestion securisee des comptes</h1>
+        <p>Inscription, connexion et reinitialisation du mot de passe avec Django.</p>
+      </section>
+
+      <nav>
+        <a href="{% url 'home' %}">Accueil</a>
+        {% if request.user.is_authenticated %}
+          <a href="{% url 'account' %}">Mon compte</a>
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="secondary">Se deconnecter</button>
+          </form>
+        {% else %}
+          <a href="{% url 'signup' %}">S'inscrire</a>
+          <a href="{% url 'login' %}">Se connecter</a>
+          <a href="{% url 'password_reset' %}">Mot de passe oublie</a>
+        {% endif %}
+      </nav>
+
+      {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </main>
   </body>
 </html>

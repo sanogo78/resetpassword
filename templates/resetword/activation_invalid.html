@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Activation invalide | Password Reset{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>Lien invalide</h2>
+  <p class="helper">
+    Ce lien d'activation est invalide ou a deja ete utilise. Recommencez l'inscription si besoin.
+  </p>
+  <div class="actions">
+    <a class="button" href="{% url 'signup' %}">Recreer un compte</a>
+    <a class="button secondary" href="{% url 'login' %}">Se connecter</a>
+  </div>
+</section>
+{% endblock %}

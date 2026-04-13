@@ -1,0 +1,8 @@
+Bonjour {{ user.get_full_name|default:user.username }},
+
+Bienvenue sur notre plateforme.
+
+Pour activer votre compte, cliquez sur le lien ci-dessous :
+{{ protocol }}://{{ domain }}{% url 'activate' uidb64=uid token=token %}
+
+Si vous n'etes pas a l'origine de cette inscription, ignorez simplement cet email.

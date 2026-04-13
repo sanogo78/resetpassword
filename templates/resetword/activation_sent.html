@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Activation envoyee | Password Reset{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>Activation envoyee</h2>
+  <p class="helper">
+    Votre compte a ete cree, mais il reste inactif tant que vous n'avez pas clique sur le lien recu par email.
+  </p>
+  <p class="helper">
+    Ouvrez votre boite Gmail puis cliquez sur le lien d'activation pour finaliser l'inscription.
+  </p>
+  <a class="button secondary" href="{% url 'login' %}">Aller a la connexion</a>
+</section>
+{% endblock %}
